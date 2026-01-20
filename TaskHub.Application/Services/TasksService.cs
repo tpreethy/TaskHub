@@ -41,11 +41,9 @@ namespace TaskHub.Application.Services
         public async Task<bool> DeleteTaskAsync(Guid userId,Guid taskId,CancellationToken cancellationToken)
         {
             var result = await _tasksRepository.RemoveAsync(taskId,userId, cancellationToken);
-            if (result)
-            {
-                await _unitOfWork.SaveChangesAsync(cancellationToken);
-            }
-            return result;
+            if (!result) return false;
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            return true;
         }
     }
 }
